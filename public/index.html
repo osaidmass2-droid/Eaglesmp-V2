@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EAGLESMP | المتجر الرسمي</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  background: #101a2d;
+  border-bottom: 2px solid #d5a52b;
+}
+
+.logo {
+  font-size: 38px;
+  font-weight: bold;
+  color: #e8bd51;
+}
+
+header p {
+  color: #ddd;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 15px;
+  background: linear-gradient(140deg,#172b49,#080d18);
+}
+
+.hero h1 {
+  font-size: 42px;
+  color: #f4cc62;
+}
+
+.hero p {
+  color: #c5cedd;
+  font-size: 18px;
+}
+
+button {
+  background: #d7a52e;
+  color: #111;
+  border: 0;
+  padding: 13px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px;
+}
+
+h2 {
+  text-align: center;
+  color: #f4cc62;
+  margin: 45px 0 25px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+}
+
+.card {
+  background: #131e32;
+  border: 1px solid #293955;
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #e8bd51;
+}
+
+.card h3 {
+  color: #f4cc62;
+  font-size: 23px;
+}
+
+.price {
+  font-size: 27px;
+  margin: 18px;
+  color: white;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #9ba8bc;
+  border-top: 1px solid #293955;
+  margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🦅 EAGLESMP</div>
+  <p>سنمنحك أفضل خدمة</p>
+</header>
+
+<section class="hero">
+  <h1>سنمنحك أفضل خدمة</h1>
+  <p>مرحباً بك في المتجر الرسمي لسيرفر EAGLESMP</p>
+  <button onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">
+    تصفح المتجر
+  </button>
+</section>
+
+<main class="container" id="store">
+
+  <h2>💰 باقات الفلوس</h2>
+  <div class="grid" id="money"></div>
+
+  <h2>👑 الرتب المميزة</h2>
+  <div class="grid" id="ranks"></div>
+
+</main>
+
+<footer>
+  © 2026 EAGLESMP - جميع الحقوق محفوظة 🦅
+</footer>
+
+<script>
+const money = [
+  ["10,000","$2"],
+  ["50,000","$3.50"],
+  ["100,000","$5"],
+  ["1,000,000","$7.50"]
+];
+
+const ranks = [
+  ["VIP","$10"],
+  ["MASTER","$8"],
+  ["EAGLE","$11.50"],
+  ["KING","$9"],
+  ["DIAMOND","$7"]
+];
+
+function render(items,id) {
+  document.getElementById(id).innerHTML =
+    items.map(item => `
+      <div class="card">
+        <h3>${item[0]}</h3>
+        <div class="price">${item[1]}</div>
+        <button onclick="alert('قريباً سيتم تفعيل الشراء!')">
+          شراء الآن
+        </button>
+      </div>
+    `).join("");
+}
+
+render(money,"money");
+render(ranks,"ranks");
+</script>
+
+</body>
+</html>
